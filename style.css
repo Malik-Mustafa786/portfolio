@@ -1,0 +1,567 @@
+@import url("https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --dark-clr: #081d2c;
+  --second-dark-clr: #112e42;
+  --text-clr: #f1f5f9;
+  --light-text-clr: #c9d9e8;
+  --global-clr: #0fbbff;
+  --btn-clr: #ff499e;
+}
+
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+  outline: none;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  line-height: calc(1em + 0.5rem);
+}
+
+body {
+  font-family: "Jost", sans-serif;
+  background: var(--dark-clr);
+  color: var(--text-clr);
+  line-height: 1.3;
+}
+
+header {
+  width: 100%;
+  background: transparent;
+  z-index: 1000;
+  padding: 1.5rem 0;
+}
+
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 10%;
+}
+
+.logo {
+  position: relative;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-clr);
+}
+
+.logo span {
+  color: var(--global-clr);
+}
+
+.navbar ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  position: relative;
+}
+
+header .navbar ul li {
+  position: relative;
+  margin-right: 20px;
+}
+
+.navbar ul li a {
+  position: relative;
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-left: 20px;
+  color: var(--text-clr);
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+  color: var(--global-clr);
+}
+
+header .navbar ul li a::after {
+  content: "";
+  position: absolute;
+  background: var(--global-clr);
+  height: 3px;
+  width: 0;
+  left: 0;
+  bottom: -2px;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+header .navbar ul li a:hover::after,
+header .navbar ul li a.active::after {
+  width: 100%;
+}
+
+section {
+  padding: 4rem 10%; /* Synchronized section padding */
+}
+
+/* Base style for menu-toggle moved up to prevent media query override issues */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  color: var(--text-clr);
+  cursor: pointer;
+}
+
+.cvbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 0 9px rgba(94, 2, 2, 0.5);
+  background: rgb(94, 2, 2);
+  color: var(--text-clr);
+  transition: background 0.3s ease, box-shadow 0.3s ease; /* Fixed broken transition quotes */
+}
+
+.cvbtn:hover {
+  background: rgb(120, 3, 3);
+  box-shadow:
+    0 0 5px rgb(94, 2, 2),
+    0 0 15px rgb(94, 2, 2); 
+}
+
+.hero-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4rem 10%;
+  gap: 4rem;
+}
+
+/* Fixed Image dimensions to preserve 1:1 circular aspect ratio */
+.image {
+  height: 350px;
+  width: 350px;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 40px rgba(9, 153, 172, 0.6));
+}
+
+.hero-content {
+  max-width: 600px;
+}
+
+.hero-content h2 span {
+  color: var(--global-clr);
+}
+
+.hero-content h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+/* Fixed typo from .her-content */
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.hero-content h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-top: 8px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  margin-top: 16px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  font-size: 2rem;
+  background: transparent;
+  color: var(--global-clr);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: translateY(-5px);
+  color: var(--text-clr);
+}
+
+/* Fixed class typo from .hero.btn */
+.hero-btn {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.hero-btn .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark-clr);
+  background: var(--global-clr);
+  border: 2px solid var(--global-clr);
+  border-radius: 5px;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.hero-btn .btn:hover {
+  color: var(--global-clr);
+}
+
+.hero-btn .btn:nth-child(2) {
+  background: transparent;
+  color: var(--global-clr);
+}
+
+.hero-btn .btn:nth-child(2)::before {
+  background: var(--global-clr);
+}
+
+.hero-btn .btn:nth-child(2):hover {
+  color: var(--dark-clr);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  top: 0;
+  left: 0;
+  width: 0;
+  background: var(--dark-clr);
+  transition: 0.4s ease;
+  z-index: -1;
+}
+
+.btn:hover::before {
+  width: 100%;
+}
+
+/* Base Sections Styling */
+.about, .contact, .portfolio, .skills {
+  text-align: center;
+}
+
+.about p {
+  max-width: 750px;
+  margin: 1.5rem auto;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+/* Projects Layout */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.project-card {
+  background: var(--second-dark-clr); /* Swapped rough raw background with your theme palette */
+  padding: 2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 187, 255, 0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--global-clr);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+  color: var(--global-clr);
+}
+
+.project-card p {
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  color: var(--light-text-clr);
+}
+
+.btn-project {
+  display: inline-block;
+  background: var(--global-clr);
+  color: var(--dark-clr);
+  padding: 0.6rem 2rem;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn-project:hover {
+  background: var(--text-clr);
+  transform: scale(1.05);
+}
+
+/* Skills Layout & Glowing Cards */
+.container {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.class {
+  position: relative;
+  width: 280px; /* Increased to avoid cutting off your descriptive text */
+  padding: 2px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #03b1cf, #3d0aca, #075386);
+  animation: glow 4s linear infinite; /* Slowed down slightly for a smoother glow effect */
+}
+
+@keyframes glow {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  background: #021417;
+  border-radius: 16px;
+  padding: 2rem;
+  min-height: 280px;
+}
+
+.content h1 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+  color: wheat;
+}
+
+.content i {
+  font-size: 48px;
+  margin-bottom: 12px;
+  color: var(--global-clr);
+}
+
+.content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #f7f2f8;
+}
+
+/* Contact Details */
+.social-links {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.social-links a {
+  color: var(--global-clr);
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--text-clr);
+}
+
+/* Counters & Stats Group */
+.stats {
+  justify-content: space-around;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 4rem 0;
+  padding: 0 10%;
+}
+
+.stats .stat {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-width: 200px;
+}
+
+.stats .stat:not(:last-child) {
+  border-right: 1px solid var(--second-dark-clr);
+  padding-right: 2%;
+}
+
+.stats .stat h2 {
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: var(--global-clr);
+}
+
+.stats .stat span {
+  display: inline-block;
+  color: var(--light-text-clr); 
+  font-size: 1.1rem;
+  text-align: left;
+}
+
+footer {
+  background: #04121c;
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+  color: var(--light-text-clr);
+}
+
+/* =========================
+   RESPONSIVE MEDIA QUERIES
+   ========================= */
+
+@media (max-width: 1024px) {
+  .navbar {
+    padding: 0.5rem 5%;
+  }
+  .hero-container {
+    padding: 3rem 5%;
+    gap: 2rem;
+  }
+  .image {
+    height: 300px;
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block; /* Works perfectly now without being overwritten */
+  }
+
+  .navbar ul {
+    position: absolute;
+    top: 100%;
+    right: 5%;
+    background: var(--second-dark-clr);
+    width: 220px;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-radius: 8px;
+    z-index: 999;
+    display: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  .navbar ul.show {
+    display: flex;
+  }
+
+  .navbar ul li {
+    margin-right: 0;
+  }
+
+  .navbar ul li a {
+    margin-left: 0;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse; /* Put image on top when stacked vertically */
+    text-align: center;
+    padding-top: 1rem;
+  }
+
+  .image {
+    height: 260px;
+    width: 260px;
+  }
+
+  .hero-btn {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .stats .stat:not(:last-child) {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+  .hero-content h2 {
+    font-size: 1.5rem;
+  }
+  .image {
+    height: 220px;
+    width: 220px;
+  }
+  .class {
+    width: 100%;
+  }
+  section {
+    padding: 3rem 5%;
+  }
+}
+@media (max-width: 768px) {
+  /* ... your other mobile styles ... */
+
+  /* Forces the animated role to drop to the next line */
+  .hero-content h2 span {
+    display: block;
+    margin-top: 0.5rem; /* Adds a little clean spacing between the two lines */
+    font-size: 1.8rem;  /* Slightly adjusts font size so it fits mobile screen widths perfectly */
+  }
+}
+@media (max-width: 768px) {
+  /* ... your existing mobile styles (menu-toggle, navbar ul, etc.) ... */
+
+  /* Add this to center your social icons on mobile */
+  .social-icons {
+    justify-content: center;
+    margin-top: 1.5rem;   /* Gives it a little extra breathing room on small screens */
+    margin-bottom: 1.5rem;
+  }
+  
+  .hero-content h1 {
+    margin: 0.8rem 0;
+  }
+}

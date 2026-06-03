@@ -1,0 +1,33 @@
+.navbar a, .navbar ul li {
+    opacity: 0;
+    animation: slideRight 1.5s ease-in-out forwards;
+    animation-delay: calc(0.2s * var(--i));
+
+}
+
+@keyframes slideRight {
+    0%{
+        opacity: 0;
+        transform: translateX(-150px);
+
+    }
+    100%{
+        opacity: 1;
+        transform: translateX(0);
+
+    }
+}
+
+.hero-content h2 span {
+  display: inline-block;
+  animation: moveForward 3s ease-in-out infinite alternate;
+}
+
+@keyframes moveForward {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(70%);
+  }
+}
