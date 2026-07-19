@@ -1,6 +1,6 @@
 const words = [
   "Python Developer",
-  "DBMS & SQL",
+  "PHP & Laravel Developer",
   "Backend Developer",
 ];
 let index = 0;
